@@ -1,0 +1,24 @@
+{% extends 'users/Userbase.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>📊 Interactive EDA Dashboard</h2>
+    <a href="{% url back_url %}" class="btn btn-secondary mt-3">← Back to Analysis</a>
+    <hr>
+
+    {% if charts %}
+        {% for chart in charts %}
+            <div class="mt-4" style="height: 500px;" id="chart{{ forloop.counter }}"></div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-warning">No chart data available. Please analyze a dataset first.</div>
+    {% endif %}
+</div>
+
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<script>
+    {% for chart in charts %}
+        var chartData{{ forloop.counter }} = {{ chart|safe }};
+        Plotly.newPlot("chart{{ forloop.counter }}", chartData{{ forloop.counter }}.data, chartData{{ forloop.counter }}.layout);
+    {% endfor %}
+</script>
+{% endblock %}

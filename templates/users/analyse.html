@@ -1,0 +1,194 @@
+{% extends 'users/Userbase.html' %}
+
+{% block content %}
+<style>
+    .dataset-container {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 2.5rem;
+        margin-top: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .dataset-container h2 {
+        color: #1e3a8a;
+        font-size: 2.4rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .dataset-container h2::before {
+        content: '📁';
+        font-size: 2rem;
+    }
+    .dataset-container h4 {
+        color: #1e3a8a;
+        font-size: 1.8rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .dataset-container p {
+        font-size: 1.2rem;
+        color: #1e293b;
+        margin-bottom: 1rem;
+        line-height: 1.6;
+    }
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    .form-group label {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #1e293b;
+    }
+    .form-control {
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        padding: 0.8rem;
+        font-size: 1rem;
+        color: #1e293b;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .form-control:focus {
+        border-color: #60a5fa;
+        box-shadow: 0 0 8px rgba(96, 165, 250, 0.5);
+        outline: none;
+    }
+    .btn-primary {
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        border: none;
+        padding: 0.9rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #60a5fa, #3b82f6);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(96, 165, 250, 0.6);
+    }
+    .btn-success {
+        background: linear-gradient(135deg, #10b981, #059669);
+        border: none;
+        padding: 0.9rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn-success:hover {
+        background: linear-gradient(135deg, #34d399, #10b981);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(52, 211, 153, 0.6);
+    }
+    .alert-info {
+        background: rgba(96, 165, 250, 0.1);
+        border: 1px solid rgba(96, 165, 250, 0.3);
+        border-radius: 8px;
+        padding: 1.5rem;
+        font-size: 1.1rem;
+        color: #1e293b;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        white-space: pre-line;
+    }
+    .img-fluid {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        margin-top: 1rem;
+    }
+    @media (max-width: 768px) {
+        .dataset-container {
+            padding: 1.5rem;
+        }
+        .dataset-container h2 {
+            font-size: 1.8rem;
+        }
+        .dataset-container h2::before {
+            font-size: 1.6rem;
+        }
+        .dataset-container h4 {
+            font-size: 1.5rem;
+        }
+        .dataset-container p {
+            font-size: 1rem;
+        }
+        .form-group label {
+            font-size: 1rem;
+        }
+        .form-control {
+            font-size: 0.9rem;
+            padding: 0.7rem;
+        }
+        .btn-primary, .btn-success {
+            width: 100%;
+            padding: 0.8rem;
+            font-size: 1rem;
+        }
+        .alert-info {
+            font-size: 1rem;
+            padding: 1rem;
+        }
+    }
+</style>
+
+<div class="dataset-container">
+    <h2>Dataset Analysis</h2>
+
+    <form method="POST" enctype="multipart/form-data" class="form-group">
+        {% csrf_token %}
+        <div class="form-group">
+            <label><b>Select a Dataset File (CSV, Excel, or TSV):</b></label>
+            <input type="file" name="dataset" required class="form-control mt-2">
+        </div>
+        <button type="submit" class="btn-primary">Analyze Dataset</button>
+    </form>
+
+    {% if columns %}
+    <div class="mt-4">
+        <h4><span style="font-size: 1.4rem;">🔎</span> Dataset Info</h4>
+        <p><b>Shape:</b> {{ shape.0 }} rows × {{ shape.1 }} columns</p>
+        <p><b>Columns:</b> {{ columns|join:", " }}</p>
+    </div>
+    {% endif %}
+
+    {% if describe_html %}
+    <div class="mt-4">
+        <h4><span style="font-size: 1.4rem;">📈</span> Descriptive Statistics</h4>
+        {{ describe_html|safe }}
+    </div>
+    {% endif %}
+
+    {% if heatmap %}
+    <div class="mt-5">
+        <h4><span style="font-size: 1.4rem;">🔗</span> Correlation Heatmap</h4>
+        <img src="data:image/png;base64,{{ heatmap }}" class="img-fluid" alt="Correlation Heatmap">
+    </div>
+    {% endif %}
+
+    {% if ai_insight %}
+    <div class="mt-5">
+        <h4><span style="font-size: 1.4rem;">🤖</span> Gemini AI Insights</h4>
+        <div class="alert-info">{{ ai_insight }}</div>
+        <a href="{% url 'dashboard_view' %}" class="btn-success">Go to Dashboard ➜</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

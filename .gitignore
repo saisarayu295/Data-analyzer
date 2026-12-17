@@ -1,0 +1,16 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Environment variables & secrets (CRITICAL)
+Data_analysis/env
+.env
+
+# Uploaded user media / temporary CSVs
+Data_analysis/media/
+
+# Python cache & local databases
+__pycache__/
+*.py[cod]
+db.sqlite3
